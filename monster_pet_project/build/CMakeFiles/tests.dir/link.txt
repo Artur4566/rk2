@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/tests.dir/link.d CMakeFiles/tests.dir/src/test_monster_pet.cpp.o -o tests  libmonster_pet_lib.a

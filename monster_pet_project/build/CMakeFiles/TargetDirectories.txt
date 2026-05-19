@@ -1,0 +1,12 @@
+/home/vboxuser/monster_pet_project/build/CMakeFiles/monster_pet_lib.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/monster_pet.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/tests.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/package.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/package_source.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/test.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/edit_cache.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/rebuild_cache.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/list_install_components.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/install.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/install/local.dir
+/home/vboxuser/monster_pet_project/build/CMakeFiles/install/strip.dir

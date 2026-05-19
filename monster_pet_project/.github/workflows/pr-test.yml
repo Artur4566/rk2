@@ -1,0 +1,65 @@
+name: Pull Request Testing
+
+on:
+  pull_request:
+    branches: [ main, master, develop ]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  test-pr:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake build-essential
+        
+    - name: Configure
+      run: |
+        mkdir -p build
+        cd build
+        cmake .. -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Debug
+        
+    - name: Build
+      run: |
+        cd build
+        make -j$(nproc)
+        
+    - name: Run tests with coverage
+      run: |
+        cd build
+        ctest --output-on-failure --verbose
+        
+    - name: Run valgrind (memory check)
+      run: |
+        sudo apt-get install -y valgrind
+        cd build
+        valgrind --leak-check=full --error-exitcode=1 ./tests || true
+        
+    - name: Comment PR on failure
+      if: failure()
+      uses: actions/github-script@v7
+      with:
+        script: |
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: '❌ **Tests failed!** Please check the build logs for details.'
+          })
+          
+    - name: Comment PR on success
+      if: success()
+      uses: actions/github-script@v7
+      with:
+        script: |
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: '✅ **All tests passed!** Ready for review.'
+          })

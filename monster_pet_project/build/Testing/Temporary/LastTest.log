@@ -1,0 +1,30 @@
+Start testing: May 19 15:46 UTC
+----------------------------------------------------------
+1/1 Testing: MonsterPetTests
+1/1 Test: MonsterPetTests
+Command: "/home/vboxuser/monster_pet_project/build/tests"
+Directory: /home/vboxuser/monster_pet_project/build
+"MonsterPetTests" start time: May 19 15:46 UTC
+Output:
+----------------------------------------------------------
+Running tests...
+=================
+Running test_static_slime_battle_bonus... PASSED
+Running test_static_slime_cuteness... PASSED
+Running test_static_goblin_battle_bonus... PASSED
+Running test_static_dragon_battle_bonus... PASSED
+Running test_static_name... PASSED
+Running test_dynamic_name... PASSED
+Running test_dynamic_change_monster... PASSED
+Running test_dynamic_battle_bonus_after_change... PASSED
+=================
+Results: 8/8 tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MonsterPetTests" end time: May 19 15:46 UTC
+"MonsterPetTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 19 15:46 UTC

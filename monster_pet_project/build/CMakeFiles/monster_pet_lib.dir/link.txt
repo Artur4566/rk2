@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmonster_pet_lib.a CMakeFiles/monster_pet_lib.dir/src/monster_pet.cpp.o
+/usr/bin/ranlib libmonster_pet_lib.a
